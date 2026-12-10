@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기와 자기 · 중학교 2학년 과학 7단원</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1d2433;--sub:#5b6478;--line:#e1e6f0;--main:#2f6df6;--main2:#e8f0ff;--warn:#ff7a1a;--ok:#1a9d5c;--bad:#d93f3f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.hero{background:linear-gradient(135deg,#2f6df6,#7a4df0);color:#fff;padding:56px 20px 48px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}
+.hero p{margin:4px 0;opacity:.92}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 14px;font-size:14px;margin-bottom:14px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--sub);padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover{background:var(--main2);color:var(--main)}
+main{max-width:920px;margin:0 auto;padding:12px 16px 60px}
+section{margin-top:44px;scroll-margin-top:60px}
+h2{font-size:26px;margin:0 0 4px}
+h2 .num{display:inline-block;background:var(--main);color:#fff;border-radius:10px;padding:0 12px;margin-right:8px;font-size:22px}
+.goal{color:var(--sub);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 8px rgba(30,50,100,.04)}
+.card h3{margin:0 0 8px;font-size:19px}
+.key{background:var(--main2);border-left:5px solid var(--main);border-radius:10px;padding:12px 16px;margin:12px 0}
+.mis{background:#fff4ea;border-left:5px solid var(--warn);border-radius:10px;padding:12px 16px;margin:12px 0}
+.formula{font-size:22px;font-weight:700;text-align:center;background:#fafbff;border:1px dashed var(--main);border-radius:12px;padding:10px;margin:12px 0}
+canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:12px 0}
+.ctrl label{font-size:15px;display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:170px}
+.val{font-weight:700;color:var(--main);min-width:52px;display:inline-block}
+button{font:inherit;cursor:pointer;border:1px solid var(--main);background:#fff;color:var(--main);border-radius:10px;padding:6px 14px}
+button:hover{background:var(--main2)}
+button.on{background:var(--main);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.read div{background:#f3f6ff;border-radius:12px;padding:10px;text-align:center}
+.read b{display:block;font-size:22px;color:var(--main)}
+.read span{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.rub{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.obj{flex:1;min-width:160px;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.fur{background:#ffe9cf}.rod{background:#dfe9ff}
+.chg{font-size:20px;letter-spacing:2px;min-height:30px}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-child{border-top:0}
+.q p{margin:0 0 8px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-color:var(--line);color:var(--ink)}
+.opt.right{background:#e3f6ea;border-color:var(--ok)}
+.opt.wrong{background:#fde7e7;border-color:var(--bad)}
+.exp{font-size:15px;color:var(--sub);margin-top:6px;display:none}
+.score{font-size:20px;font-weight:700;text-align:center;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:#f3f6ff}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">2022 개정 교육과정 · 중학교 2학년 과학 · 천재교과서</div>
+  <h1>⚡ 7단원 전기와 자기</h1>
+  <p>직접 만지고 움직이며 배우는 전기와 자기</p>
+  <p style="font-size:14px">슬라이더를 움직이고, 버튼을 눌러 보세요!</p>
+</header>
+<nav>
+  <a href="#s1">1 정전기</a><a href="#s2">2 전류·전압·저항</a><a href="#s3">3 직렬·병렬</a><a href="#s4">4 전류와 자기</a><a href="#sum">정리</a><a href="#quiz">퀴즈</a>
+</nav>
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>마찰 전기와 정전기 유도</h2>
+  <p class="goal">🎯 물체가 전기를 띠는 까닭과, 대전체를 가까이 할 때 금속에서 일어나는 일을 설명할 수 있다.</p>
+
+  <div class="card">
+    <h3>① 마찰 전기: 전자가 이동해요</h3>
+    <p>서로 다른 두 물체를 문지르면 <b>전자</b>가 한 물체에서 다른 물체로 옮겨 가요. 전자를 잃은 물체는 <b>(+)</b>, 전자를 얻은 물체는 <b>(−)</b>로 대전됩니다. 이렇게 물체가 전기를 띠는 현상을 <b>대전</b>, 그때 생긴 전기를 <b>마찰 전기(정전기)</b>라고 해요.</p>
+    <div class="rub">
+      <div class="obj fur">🧶 털가죽<div class="chg" id="furChg"></div><div id="furTxt">전기를 띠지 않음</div></div>
+      <div style="font-size:28px">⇄</div>
+      <div class="obj rod">📏 PVC 막대<div class="chg" id="rodChg"></div><div id="rodTxt">전기를 띠지 않음</div></div>
+    </div>
+    <div class="ctrl"><button id="rubBtn">문지르기 (전자 1개 이동)</button><button id="rubReset">처음으로</button></div>
+    <div class="key">💡 문지르기 전·후 <b>전하량의 총합은 변하지 않아요</b>(전하량 보존). 털가죽이 잃은 전자 수 = PVC 막대가 얻은 전자 수!</div>
+  </div>
+
+  <div class="card">
+    <h3>② 정전기 유도: 닿지 않아도 전하가 움직여요</h3>
+    <p>전기를 띠지 않은 금속에 대전체를 <b>가까이</b> 하면, 금속 속 자유 전자가 이동해서 대전체와 가까운 쪽에는 <b>반대 종류</b>, 먼 쪽에는 <b>같은 종류</b>의 전하가 나타나요. 막대를 움직여 보세요. (파란 −는 전자, 빨간 +는 원자핵 쪽 전하로 제자리에 있어요)</p>
+    <canvas id="c1" width="760" height="300"></canvas>
+    <div class="ctrl">
+      <label>막대와의 거리 <input type="range" id="d1" min="0" max="100" value="0"><span class="val" id="d1v">멀리</span></label>
+      <button id="signBtn">막대: (−) 대전체</button>
+      <label><input type="checkbox" id="gnd"> 금속구를 접지(땅과 연결)</label>
+    </div>
+    <div class="key" id="indTxt"></div>
+    <div class="mis">⚠️ <b>헷갈리지 마세요!</b> 중성인 금속에 대전체를 가까이 하면 항상 <b>서로 끌어당겨요</b>. 가까운 쪽에 반대 전하가 더 가까이 있기 때문이에요. (예: 대전된 풍선이 머리카락·벽에 붙는 현상)</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>전류, 전압, 저항</h2>
+  <p class="goal">🎯 전류·전압·저항의 뜻을 알고, 옴의 법칙으로 세 값의 관계를 설명할 수 있다.</p>
+  <div class="card">
+    <h3>용어 먼저 만나요</h3>
+    <table>
+      <tr><th>용어</th><th>뜻</th><th>단위</th><th>비유(물의 흐름)</th></tr>
+      <tr><td>전류 I</td><td>전하의 흐름 (단위 시간에 흐르는 전하량)</td><td>A (암페어)</td><td>흐르는 물의 양</td></tr>
+      <tr><td>전압 V</td><td>전류를 흐르게 하는 능력(전기적 높이 차)</td><td>V (볼트)</td><td>물의 높이 차</td></tr>
+      <tr><td>저항 R</td><td>전류의 흐름을 방해하는 정도</td><td>Ω (옴)</td><td>좁고 거친 관</td></tr>
+    </table>
+    <div class="key">전류의 방향은 약속상 <b>(+)극 → (−)극</b>, 실제 이동하는 전자는 <b>(−)극 → (+)극</b>으로 서로 반대예요. 전류계는 회로에 <b>직렬</b>, 전압계는 측정할 부분에 <b>병렬</b>로 연결해요.</div>
+  </div>
+
+  <div class="card">
+    <h3>옴의 법칙 실험실</h3>
+    <div class="formula">I = V ÷ R &nbsp; ( V = I × R )</div>
+    <canvas id="c2" width="760" height="300"></canvas>
+    <div class="ctrl">
+      <label>전압 V <input type="range" id="v2" min="0" max="12" step="0.5" value="6"><span class="val" id="v2v"></span></label>
+      <label>저항 R <input type="range" id="r2" min="2" max="20" step="1" value="6"><span class="val" id="r2v"></span></label>
+    </div>
+    <div class="read">
+      <div><b id="o2V"></b><span>전압</span></div><div><b id="o2R"></b><span>저항</span></div><div><b id="o2I"></b><span>전류</span></div><div><b id="o2P"></b><span>전력(밝기)</span></div>
+    </div>
+    <div class="grid2">
+      <div><canvas id="c2g" width="400" height="300"></canvas></div>
+      <div>
+        <h3>그래프로 읽기</h3>
+        <p>저항이 일정할 때 <b>전류는 전압에 비례</b>해요. 그래프는 원점을 지나는 직선이고, 기울기는 <b>1/R</b> 이에요. 저항을 크게 하면 직선이 눕고, 작게 하면 일어나요.</p>
+        <div class="key">같은 전압에서 저항이 2배면 전류는 <b>절반</b>이 돼요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>저항은 무엇이 정할까?</h3>
+    <p>같은 물질이면 도선이 <b>길수록</b> 저항이 크고, <b>굵을수록</b>(단면적이 클수록) 저항이 작아요. 물질에 따라서도 달라요(구리는 작고, 니크롬은 커요).</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>저항의 연결: 직렬과 병렬</h2>
+  <p class="goal">🎯 직렬·병렬 연결에서 전류, 전압, 전체 저항이 어떻게 달라지는지 비교할 수 있다.</p>
+  <div class="card">
+    <div class="tabs"><button id="serBtn" class="on">직렬연결</button><button id="parBtn">병렬연결</button></div>
+    <canvas id="c3" width="760" height="320"></canvas>
+    <div class="ctrl">
+      <label>전원 V <input type="range" id="v3" min="3" max="12" step="1" value="9"><span class="val" id="v3v"></span></label>
+      <label>R₁ <input type="range" id="r31" min="2" max="20" step="1" value="6"><span class="val" id="r31v"></span></label>
+      <label>R₂ <input type="range" id="r32" min="2" max="20" step="1" value="12"><span class="val" id="r32v"></span></label>
+      <label><input type="checkbox" id="rm1"> 전구 1 빼기</label>
+    </div>
+    <div class="read" id="o3"></div>
+    <table>
+      <tr><th></th><th>직렬연결</th><th>병렬연결</th></tr>
+      <tr><td>전류</td><td>어디서나 같다 (I = I₁ = I₂)</td><td>갈라졌다 합쳐진다 (I = I₁ + I₂)</td></tr>
+      <tr><td>전압</td><td>나누어 걸린다 (V = V₁ + V₂)</td><td>각각 같다 (V = V₁ = V₂)</td></tr>
+      <tr><td>전체 저항</td><td>R = R₁ + R₂ (커진다)</td><td>1/R = 1/R₁ + 1/R₂ (작아진다)</td></tr>
+      <tr><td>한 전구를 빼면</td><td>전체가 꺼진다</td><td>나머지는 그대로 켜진다</td></tr>
+    </table>
+    <div class="key">🏠 집의 전기 기구는 <b>병렬</b>로 연결돼요. 각 기구에 같은 전압이 걸리고, 하나를 꺼도 다른 기구가 계속 작동하기 때문이에요.</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>전류의 자기 작용</h2>
+  <p class="goal">🎯 전류가 만드는 자기장과, 자기장 속에서 전류가 받는 힘(전동기의 원리)을 설명할 수 있다.</p>
+  <div class="card">
+    <div class="tabs"><button class="on" data-tab="m1">자석 주위의 자기장</button><button data-tab="m2">전류가 만드는 자기장</button><button data-tab="m3">전동기</button></div>
+
+    <div id="m1" class="mp">
+      <p>자기장은 자석이나 전류 주위에서 자기력이 작용하는 공간이에요. <b>나침반 자침의 N극이 가리키는 방향</b>이 그 점에서 자기장의 방향이고, 자석 <b>밖에서는 N극 → S극</b> 방향이에요. 캔버스 위에서 마우스를 움직여 보세요.</p>
+      <canvas id="c4a" width="760" height="340"></canvas>
+      <div class="key">자기력선은 N극에서 나와 S극으로 들어가고, 서로 교차하지 않아요. 간격이 촘촘할수록(극 가까이) 자기장이 세요.</div>
+    </div>
+
+    <div id="m2" class="mp" style="display:none">
+      <p>직선 도선에 전류가 흐르면 도선을 중심으로 한 <b>동심원 모양</b>의 자기장이 생겨요. 방향은 <b>오른손 엄지</b>를 전류 방향으로 향할 때 나머지 네 손가락이 감아쥐는 방향이에요. (전류가 0이면 나침반은 지구 자기장 때문에 북쪽을 가리켜요)</p>
+      <canvas id="c4b" width="760" height="340"></canvas>
+      <div class="ctrl">
+        <label>전류 세기 <input type="range" id="i4" min="0" max="10" step="0.5" value="5"><span class="val" id="i4v"></span></label>
+        <button id="dir4">전류 방향: 위로 나옴 ⊙</button>
+      </div>
+      <div class="key">전류가 <b>셀수록</b>, 도선에 <b>가까울수록</b> 자기장이 세요. 전류 방향을 바꾸면 자기장 방향도 <b>반대</b>가 돼요. ⊙은 종이 앞쪽으로 나오는 전류, ⊗은 종이 뒤쪽으로 들어가는 전류예요.</div>
+    </div>
+
+    <div id="m3" class="mp" style="display:none">
+      <p>자기장 속에 놓인 도선에 전류가 흐르면 도선이 <b>힘</b>을 받아요. 힘의 방향은 자기장 방향과 전류 방향에 모두 수직이에요. 코일의 양쪽 도선은 전류 방향이 반대라서 힘도 반대 → 코일이 <b>회전</b>해요. 이것이 <b>전동기</b>의 원리예요. (코일을 옆에서 본 단면)</p>
+      <canvas id="c4c" width="760" height="340"></canvas>
+      <div class="ctrl">
+        <label>전류 세기 <input type="range" id="i5" min="0" max="10" step="0.5" value="5"><span class="val" id="i5v"></span></label>
+        <button id="dir5">전류 방향 바꾸기</button>
+        <label><input type="checkbox" id="comm" checked> 정류자(반 바퀴마다 전류 방향 바꿈)</label>
+      </div>
+      <div class="key">정류자를 빼면 코일이 반 바퀴 돌다가 멈추는 것을 확인해 보세요. 전류를 세게 하면 힘이 커져 더 빠르게 돌고, 전류 방향이나 자석의 극을 바꾸면 회전 방향이 반대가 돼요. 선풍기, 세탁기, 전기 자동차에 쓰여요.</div>
+    </div>
+  </div>
+</section>
+
+<!-- summary -->
+<section id="sum">
+  <h2>📌 한눈에 정리</h2>
+  <div class="card">
+    <ul>
+      <li><b>마찰 전기</b>: 문지르면 전자가 이동 → 전자를 잃으면 (+), 얻으면 (−)</li>
+      <li><b>정전기 유도</b>: 대전체 가까운 쪽엔 반대 전하, 먼 쪽엔 같은 전하 → 서로 끌어당김</li>
+      <li><b>옴의 법칙</b>: I = V/R, 저항이 일정하면 전류는 전압에 비례</li>
+      <li><b>직렬</b>: 전류 같음, 전압 나뉨, R = R₁ + R₂</li>
+      <li><b>병렬</b>: 전압 같음, 전류 나뉨, 전체 저항은 가장 작은 저항보다 작음</li>
+      <li><b>전류의 자기 작용</b>: 직선 전류 주위에 동심원 자기장 (오른손 법칙)</li>
+      <li><b>전동기</b>: 자기장 속 전류가 흐르는 도선이 받는 힘을 이용해 회전</li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>📝 확인 퀴즈</h2>
+  <div class="card"><div id="quizBox"></div><div class="score" id="score"></div><div style="text-align:center;margin-top:10px"><button id="quizReset">다시 풀기</button></div></div>
+</section>
+</main>
+<footer>이 사이트는 2022 개정 교육과정 성취기준에 맞춰 직접 구성한 학습 보조 자료입니다. 천재교과서 교과서와 함께 보며 공부하세요.<br>교과서의 쪽수·표현과는 다를 수 있어요.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const ctx=id=>$(id).getContext('2d');
+const TAU=Math.PI*2;
+
+/* ---------- 1. 마찰 전기 ---------- */
+let rub=0;
+function showRub(){
+  $('furChg').innerHTML=rub?'<span style="color:#d93f3f">'+'＋'.repeat(rub)+'</span>':'';
+  $('rodChg').innerHTML=rub?'<span style="color:#2f6df6">'+'－'.repeat(rub)+'</span>':'';
+  $('furTxt').textContent=rub?`전자 ${rub}개를 잃음 → (+)대전`:'전기를 띠지 않음';
+  $('rodTxt').textContent=rub?`전자 ${rub}개를 얻음 → (−)대전`:'전기를 띠지 않음';
+}
+$('rubBtn').onclick=()=>{if(rub<8)rub++;showRub()};
+$('rubReset').onclick=()=>{rub=0;showRub()};
+showRub();
+
+/* ---------- 1. 정전기 유도 ---------- */
+let rodNeg=true;
+const base=[[-.35,-.3],[0,-.4],[.35,-.3],[-.45,.05],[.05,.05],[.45,.05],[-.3,.38],[.3,.38]];
+$('signBtn').onclick=()=>{rodNeg=!rodNeg;$('signBtn').textContent='막대: '+(rodNeg?'(−)':'(+)')+' 대전체'};
+function drawInd(){
+  const g=ctx('c1'),cx=520,cy=140,R=80;
+  g.clearRect(0,0,760,300);
+  const d=+$('d1').value,k=d/100,grounded=$('gnd').checked;
+  $('d1v').textContent=d<10?'멀리':d>90?'가까이':d+'%';
+  const tip=140+k*(cx-R-14-140);
+  // rod
+  g.fillStyle=rodNeg?'#dfe9ff':'#ffe3e3';g.strokeStyle=rodNeg?'#2f6df6':'#d93f3f';g.lineWidth=2;
+  g.fillRect(tip-190,cy-18,190,36);g.strokeRect(tip-190,cy-18,190,36);
+  g.font='bold 22px sans-serif';g.fillStyle=rodNeg?'#2f6df6':'#d93f3f';g.textAlign='center';g.textBaseline='middle';
+  for(let i=0;i<5;i++)g.fillText(rodNeg?'−':'+',tip-25-i*32,cy);
+  // ground wire
+  if(grounded){g.strokeStyle='#555';g.lineWidth=3;g.beginPath();g.moveTo(cx,cy+R);g.lineTo(cx,cy+R+50);g.stroke();
+    for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx-20+i*6,cy+R+50+i*7);g.lineTo(cx+20-i*6,cy+R+50+i*7);g.stroke()}
+    g.fillStyle='#555';g.font='13px sans-serif';g.fillText('접지',cx+40,cy+R+62)}
+  // sphere
+  g.fillStyle='#eef1f7';g.strokeStyle='#8a94a8';g.lineWidth=3;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();g.stroke();
+  g.font='bold 18px sans-serif';
+  const sh=k*R*.42*(rodNeg?1:-1);
+  g.fillStyle='#d93f3f';
+  base.forEach(p=>g.fillText('+',cx+p[0]*R,cy+p[1]*R));
+  g.fillStyle='#2f6df6';
+  let el=base.map(p=>[cx+p[0]*R+sh+(p[0]*R*0.0),cy+p[1]*R+9]);
+  let net=0;
+  if(grounded&&k>.5){
+    if(rodNeg){el.sort((a,b)=>a[0]-b[0]);el=el.slice(0,5);net=3}
+    else{el.push([cx-R*.78,cy-R*.25],[cx-R*.72,cy+R*.2],[cx-R*.6,cy+R*.5]);net=-3}
+  }
+  el.forEach(p=>g.fillText('−',p[0],p[1]));
+  // text
+  const near=rodNeg?'(+)':'(−)',far=rodNeg?'(−)':'(+)';
+  let t;
+  if(k<.15)t='막대가 멀어서 금속구는 <b>전기를 띠지 않은 상태(중성)</b>예요. 전자와 (+)전하가 고르게 섞여 있어요.';
+  else if(grounded&&k>.5)t=`접지하면 ${rodNeg?'먼 쪽의 전자가 땅으로 빠져나가':'땅에서 전자가 올라와'} 금속구가 <b>${rodNeg?'(+)':'(−)'}로 대전</b>돼요. (접지를 먼저 끊고 막대를 치우면 그 대전이 남아요)`;
+  else t=`막대와 <b>가까운 쪽 ${near}</b>, <b>먼 쪽 ${far}</b> 전하가 나타나요. 전자가 ${rodNeg?'밀려나서':'끌려와서'} 이동한 거예요. 막대를 치우면 원래대로 돌아가요.`;
+  $('indTxt').innerHTML=t;
+}
+
+/* ---------- 2. 옴의 법칙 ---------- */
+const PW=540+200+540+200; // perimeter
+const OP=[[80,260],[620,260],[620,60],[80,60],[80,260]];
+function pathPos(t){
+  let s=((t%1)+1)%1*PW;
+  const L=[540,200,540,200];
+  for(let i=0;i<4;i++){
+    if(s<=L[i]){const a=OP[i],b=OP[i+1],u=s/L[i];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,Math.atan2(b[1]-a[1],b[0]-a[0])]}
+    s-=L[i];
+  }
+  return[80,260,0];
+}
+const elec=Array.from({length:44},(_,i)=>i/44);
+function wire(g,pts,w=4,c='#555'){g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+function zig(g,x1,y,x2,amp){g.beginPath();g.moveTo(x1,y);const n=8,w=(x2-x1)/n;for(let i=0;i<n;i++)g.lineTo(x1+w*(i+.5),y+(i%2?amp:-amp));g.lineTo(x2,y);g.stroke()}
+function glow(g,x,y,b,rad,rgb){
+  if(b<=0)return;
+  const gr=g.createRadialGradient(x,y,2,x,y,rad);
+  gr.addColorStop(0,`rgba(${rgb},${.85*b})`);gr.addColorStop(1,`rgba(${rgb},0)`);
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,TAU);g.fill();
+}
+function drawOhm(dt){
+  const g=ctx('c2');g.clearRect(0,0,760,300);
+  const V=+$('v2').value,R=+$('r2').value,I=V/R,P=V*I;
+  $('v2v').textContent=V+' V';$('r2v').textContent=R+' Ω';
+  $('o2V').textContent=V+' V';$('o2R').textContent=R+' Ω';$('o2I').textContent=I.toFixed(2)+' A';$('o2P').textContent=P.toFixed(1)+' W';
+  wire(g,OP);
+  // resistor
+  g.fillStyle='#fff';g.fillRect(300,40,160,40);
+  glow(g,380,60,Math.min(1,P/40),70,'255,140,0');
+  g.strokeStyle='#333';g.lineWidth=4;zig(g,300,60,460,14);
+  g.fillStyle='#333';g.font='bold 16px sans-serif';g.textAlign='center';g.fillText('저항 R = '+R+' Ω',380,28);
+  // battery bottom
+  g.fillStyle='#fff';g.fillRect(310,240,100,40);
+  g.strokeStyle='#333';g.lineWidth=4;g.beginPath();g.moveTo(340,242);g.lineTo(340,278);g.stroke();
+  g.lineWidth=7;g.beginPath();g.moveTo(360,252);g.lineTo(360,268);g.stroke();
+  g.fillStyle='#2f6df6';g.font='bold 15px sans-serif';g.fillText('−',320,262);g.fillStyle='#d93f3f';g.fillText('+',382,262);
+  g.fillStyle='#333';g.fillText(V+' V',350,296);
+  // ammeter
+  g.fillStyle='#fff';g.strokeStyle='#333';g.lineWidth=3;g.beginPath();g.arc(80,160,22,0,TAU);g.fill();g.stroke();
+  g.fillStyle='#333';g.font='bold 18px sans-serif';g.fillText('A',80,161);
+  g.font='12px sans-serif';g.fillText(I.toFixed(2),80,192);
+  // arrows (conventional current: + -> -)
+  g.fillStyle='#d93f3f';
+  [.30,.60,.85].forEach(t=>{const p=pathPos(t);g.save();g.translate(p[0],p[1]);g.rotate(p[2]);g.beginPath();g.moveTo(10,0);g.lineTo(-6,-7);g.lineTo(-6,7);g.fill();g.restore()});
+  // electrons move opposite
+  const sp=I*0.012*dt*1.0;
+  for(let i=0;i<elec.length;i++){elec[i]=(elec[i]-sp+1)%1;
+    const p=pathPos(elec[i]);
+    if(Math.abs(p[0]-80)<24&&Math.abs(p[1]-160)<24)continue;
+    g.fillStyle='#2f6df6';g.beginPath();g.arc(p[0],p[1],5,0,TAU);g.fill()}
+  g.font='13px sans-serif';g.textAlign='left';g.fillStyle='#d93f3f';g.fillText('▶ 전류 방향 (+→−)',120,230);
+  g.fillStyle='#2f6df6';g.fillText('● 전자 (−→+, 전류와 반대)',120,250);
+  g.textAlign='center';
+  // graph
+  const h=ctx('c2g');h.clearRect(0,0,400,300);
+  const ox=50,oy=260,w=320,ht=220;
+  h.strokeStyle='#e1e6f0';h.lineWidth=1;h.font='12px sans-serif';h.fillStyle='#5b6478';h.textAlign='center';
+  for(let v=0;v<=12;v+=3){const x=ox+v/12*w;h.beginPath();h.moveTo(x,oy);h.lineTo(x,oy-ht);h.stroke();h.fillText(v,x,oy+16)}
+  for(let i=0;i<=6;i+=2){const y=oy-i/6*ht;h.beginPath();h.moveTo(ox,y);h.lineTo(ox+w,y);h.stroke();h.textAlign='right';h.fillText(i,ox-6,y+4);h.textAlign='center'}
+  h.fillStyle='#333';h.fillText('전압 V (V)',ox+w/2,oy+34);h.save();h.translate(14,oy-ht/2);h.rotate(-Math.PI/2);h.fillText('전류 I (A)',0,0);h.restore();
+  h.strokeStyle='#333';h.lineWidth=2;h.beginPath();h.moveTo(ox,oy-ht);h.lineTo(ox,oy);h.lineTo(ox+w,oy);h.stroke();
+  const vmax=Math.min(12,6*R);
+  h.strokeStyle='#2f6df6';h.lineWidth=3;h.beginPath();h.moveTo(ox,oy);h.lineTo(ox+vmax/12*w,oy-(vmax/R)/6*ht);h.stroke();
+  const px=ox+V/12*w,py=oy-I/6*ht;
+  h.setLineDash([4,4]);h.strokeStyle='#ff7a1a';h.lineWidth=1.5;h.beginPath();h.moveTo(px,oy);h.lineTo(px,py);h.lineTo(ox,py);h.stroke();h.setLineDash([]);
+  h.fillStyle='#ff7a1a';h.beginPath();h.arc(px,py,6,0,TAU);h.fill();
+}
+
+/* ---------- 3. 직렬/병렬 ---------- */
+let mode='ser';
+$('serBtn').onclick=()=>{mode='ser';$('serBtn').classList.add('on');$('parBtn').classList.remove('on')};
+$('parBtn').onclick=()=>{mode='par';$('parBtn').classList.add('on');$('serBtn').classList.remove('on')};
+function bulb(g,x,y,b,removed,label){
+  g.fillStyle='#fff';g.fillRect(x-34,y-34,68,68);
+  if(removed){g.setLineDash([5,4]);g.strokeStyle='#aaa';g.lineWidth=2;g.beginPath();g.arc(x,y,24,0,TAU);g.stroke();g.setLineDash([]);
+    g.fillStyle='#999';g.font='13px sans-serif';g.textAlign='center';g.fillText('빠짐',x,y+4);g.fillText(label,x,y+46);return}
+  glow(g,x,y,b,24+50*b,'255,200,0');
+  g.fillStyle=`rgba(255,${235-40*b|0},${190-150*b|0},1)`;g.strokeStyle='#333';g.lineWidth=3;g.beginPath();g.arc(x,y,24,0,TAU);g.fill();g.stroke();
+  g.beginPath();g.moveTo(x-10,y+10);g.lineTo(x-5,y-5);g.lineTo(x,y+5);g.lineTo(x+5,y-5);g.lineTo(x+10,y+10);g.stroke();
+  g.fillStyle='#333';g.font='bold 14px sans-serif';g.textAlign='center';g.fillText(label,x,y+46);
+}
+function drawSP(){
+  const g=ctx('c3');g.clearRect(0,0,760,320);
+  const V=+$('v3').value,R1=+$('r31').value,R2=+$('r32').value,rm=$('rm1').checked;
+  $('v3v').textContent=V+' V';$('r31v').textContent=R1+' Ω';$('r32v').textContent=R2+' Ω';
+  let I1=0,I2=0,V1=0,V2=0,Rt=0,It=0;
+  if(mode==='ser'){
+    if(!rm){Rt=R1+R2;It=V/Rt;I1=I2=It;V1=It*R1;V2=It*R2}
+    wire(g,[[80,280],[620,280],[620,60],[80,60],[80,280]]);
+    g.fillStyle='#fff';g.fillRect(325,260,70,40);
+    g.strokeStyle='#333';g.lineWidth=4;g.beginPath();g.moveTo(342,266);g.lineTo(342,294);g.stroke();
+    g.lineWidth=7;g.beginPath();g.moveTo(358,260);g.lineTo(358,300);g.stroke();
+    g.fillStyle='#2f6df6';g.font='bold 15px sans-serif';g.textAlign='center';g.fillText('−',328,282);g.fillStyle='#d93f3f';g.fillText('+',376,282);
+    bulb(g,250,60,Math.min(1,I1*V1/30),rm,'전구1 ('+R1+'Ω)');bulb(g,450,60,Math.min(1,I2*V2/30),false,'전구2 ('+R2+'Ω)');
+    g.fillStyle='#333';g.font='14px sans-serif';g.fillText('전류 I = '+It.toFixed(2)+' A (어디서나 같음)',350,170);
+  }else{
+    const a1=rm?0:1/R1,a2=1/R2;Rt=1/(a1+a2);
+    I1=rm?0:V/R1;I2=V/R2;It=I1+I2;V1=rm?0:V;V2=V;
+    wire(g,[[100,60],[500,60]]);wire(g,[[100,280],[500,280]]);wire(g,[[100,60],[100,280]]);
+    wire(g,[[300,60],[300,280]]);wire(g,[[500,60],[500,280]]);
+    g.fillStyle='#fff';g.fillRect(80,150,40,40);
+    g.strokeStyle='#333';g.lineWidth=4;g.beginPath();g.moveTo(84,176);g.lineTo(116,176);g.stroke();
+    g.lineWidth=7;g.beginPath();g.moveTo(88,160);g.lineTo(112,160);g.stroke();
+    g.fillStyle='#d93f3f';g.font='bold 15px sans-serif';g.textAlign='left';g.fillText('+',126,164);g.fillStyle='#2f6df6';g.fillText('−',126,186);
+    bulb(g,300,170,Math.min(1,I1*V1/30),rm,'전구1 ('+R1+'Ω)');bulb(g,500,170,Math.min(1,I2*V2/30),false,'전구2 ('+R2+'Ω)');
+    g.fillStyle='#333';g.font='14px sans-serif';g.textAlign='left';
+    g.fillText('I₁ = '+I1.toFixed(2)+' A',310,110);g.fillText('I₂ = '+I2.toFixed(2)+' A',510,110);
+    g.fillText('전체 I = '+It.toFixed(2)+' A',540,230);
+  }
+  const f=x=>x.toFixed(2);
+  $('o3').innerHTML=
+   `<div><b>${f(It)} A</b><span>전체 전류</span></div><div><b>${rm&&mode==='ser'?'∞':f(Rt)+' Ω'}</b><span>전체 저항</span></div>`+
+   `<div><b>${f(V1)} V</b><span>전구1 전압</span></div><div><b>${f(V2)} V</b><span>전구2 전압</span></div>`+
+   `<div><b>${f(I1)} A</b><span>전구1 전류</span></div><div><b>${f(I2)} A</b><span>전구2 전류</span></div>`;
+}
+
+/* ---------- 4. 자기 ---------- */
+function needle(g,x,y,a,L=13){
+  const dx=Math.cos(a),dy=-Math.sin(a);g.lineCap='round';g.lineWidth=5;
+  g.strokeStyle='#e53935';g.beginPath();g.moveTo(x,y);g.lineTo(x+dx*L,y+dy*L);g.stroke();
+  g.strokeStyle='#1e88e5';g.beginPath();g.moveTo(x,y);g.lineTo(x-dx*L,y-dy*L);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(x,y,2,0,TAU);g.fill();
+}
+const mouse={};
+function track(id){const c=$(id);c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse[id]=[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]});c.addEventListener('mouseleave',()=>mouse[id]=null)}
+track('c4a');
+function dip(x,y){ // magnet center (380,170), N on right
+  const rx=x-380,ry=-(y-170),r2=rx*rx+ry*ry;
+  return Math.atan2(3*(rx*ry)/r2,3*rx*rx/r2-1);
+}
+function drawMagnet(){
+  const g=ctx('c4a');g.clearRect(0,0,760,340);
+  // field lines
+  g.strokeStyle='rgba(47,109,246,.28)';g.lineWidth=1.5;
+  for(let k=-4;k<=4;k++){
+    for(const dirn of [1]){
+      let x=380+(k===0?100:105),y=170+(k*9);
+      if(k===0){x=440;y=170}
+      g.beginPath();g.moveTo(x,y);
+      let px=x,py=y;
+      for(let i=0;i<500;i++){
+        const a=dip(px,py);px+=Math.cos(a)*3;py-=Math.sin(a)*3;
+        if(px<20||px>740||py<10||py>330)break;
+        if(Math.abs(px-380)<100&&Math.abs(py-170)<24)break;
+        g.lineTo(px,py);
+      }
+      g.stroke();
+    }
+  }
+  // magnet
+  g.fillStyle='#3b6fd8';g.fillRect(280,146,100,48);g.fillStyle='#e04646';g.fillRect(380,146,100,48);
+  g.fillStyle='#fff';g.font='bold 24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('S',330,170);g.fillText('N',430,170);
+  // compass grid
+  for(let x=45;x<760;x+=60)for(let y=35;y<340;y+=60){
+    if(x>260&&x<500&&y>130&&y<210)continue;
+    needle(g,x,y,dip(x,y),11);
+  }
+  const m=mouse.c4a;
+  if(m){
+    g.fillStyle='rgba(255,255,255,.9)';g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.arc(m[0],m[1],28,0,TAU);g.fill();g.stroke();
+    needle(g,m[0],m[1],dip(m[0],m[1]),22);
+  }
+}
+let curOut=true;
+$('dir4').onclick=()=>{curOut=!curOut;$('dir4').textContent='전류 방향: '+(curOut?'위로 나옴 ⊙':'뒤로 들어감 ⊗')};
+function drawWire(){
+  const g=ctx('c4b');g.clearRect(0,0,760,340);
+  const I=+$('i4').value;$('i4v').textContent=I+' A';
+  const cx=380,cy=170,s=curOut?1:-1;
+  g.strokeStyle='rgba(47,109,246,.35)';g.lineWidth=1.5;
+  [60,105,150].forEach(r=>{g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()});
+  [[60,8],[105,12],[150,16]].forEach(([r,n])=>{
+    for(let i=0;i<n;i++){
+      const f=i/n*TAU,x=cx+r*Math.cos(f),y=cy-r*Math.sin(f);
+      const bw=6*I/r,tx=-Math.sin(f)*s,ty=Math.cos(f)*s;
+      const ex=0,ey=.4;
+      needle(g,x,y,Math.atan2(ty*bw+ey,tx*bw+ex),12);
+    }
+  });
+  // wire
+  g.fillStyle='#b87333';g.strokeStyle='#6b3f12';g.lineWidth=3;g.beginPath();g.arc(cx,cy,17,0,TAU);g.fill();g.stroke();
+  g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=3;
+  if(curOut){g.beginPath();g.arc(cx,cy,3.5,0,TAU);g.fill()}
+  else{g.beginPath();g.moveTo(cx-7,cy-7);g.lineTo(cx+7,cy+7);g.moveTo(cx+7,cy-7);g.lineTo(cx-7,cy+7);g.stroke()}
+  g.fillStyle='#333';g.font='14px sans-serif';g.textAlign='center';g.fillText('도선 단면 (위에서 본 모습)',cx,cy+185>330?330:cy+185);
+  g.fillStyle='#e53935';g.fillText('빨간 끝 = 나침반 N극',100,30);
+}
+let th=0.3,om=0,dir5=1,turns=0;
+$('dir5').onclick=()=>dir5*=-1;
+function drawMotor(dt){
+  const g=ctx('c4c');g.clearRect(0,0,760,340);
+  const I=+$('i5').value;$('i5v').textContent=I+' A';
+  const comm=$('comm').checked,c=.8*I;
+  const steps=4;
+  for(let i=0;i<steps;i++){
+    const h=dt/steps*60/ (1); // dt in frames-ish
+    const tq=-dir5*c*(comm?Math.abs(Math.cos(th)):Math.cos(th));
+    om+=(tq-.6*om)*h*.016;th+=om*h*.016;
+  }
+  const cx=380,cy=170,R=85;
+  // magnets
+  g.fillStyle='#e04646';g.fillRect(60,70,100,200);g.fillStyle='#3b6fd8';g.fillRect(600,70,100,200);
+  g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',110,170);g.fillText('S',650,170);
+  g.strokeStyle='#5b6478';g.fillStyle='#5b6478';g.lineWidth=2;
+  [110,170,230].forEach(y=>{g.beginPath();g.moveTo(190,y);g.lineTo(560,y);g.stroke();g.beginPath();g.moveTo(560,y);g.lineTo(548,y-6);g.lineTo(548,y+6);g.fill()});
+  g.font='14px sans-serif';g.fillText('자기장 B (N → S)',380,40);
+  // coil
+  const ax=cx+R*Math.cos(th),ay=cy-R*Math.sin(th),bx=cx-R*Math.cos(th),by=cy+R*Math.sin(th);
+  g.strokeStyle='#b87333';g.lineWidth=6;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
+  g.fillStyle='#555';g.beginPath();g.arc(cx,cy,7,0,TAU);g.fill();
+  // currents & forces
+  const s=dir5*(comm?(Math.cos(th)>=0?1:-1):1);
+  function wireDot(x,y,into){
+    g.fillStyle='#b87333';g.strokeStyle='#6b3f12';g.lineWidth=2;g.beginPath();g.arc(x,y,16,0,TAU);g.fill();g.stroke();
+    g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=3;
+    if(!into){g.beginPath();g.arc(x,y,3.5,0,TAU);g.fill()}
+    else{g.beginPath();g.moveTo(x-6,y-6);g.lineTo(x+6,y+6);g.moveTo(x+6,y-6);g.lineTo(x-6,y+6);g.stroke()}
+  }
+  function farrow(x,y,f){
+    if(I===0)return;const L=f*5*I/10*10+0;const len=Math.abs(f)*6;
+    g.strokeStyle='#ff7a1a';g.fillStyle='#ff7a1a';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+Math.sign(f)*len);g.stroke();
+    g.beginPath();const ey=y+Math.sign(f)*len,sg=Math.sign(f);g.moveTo(x,ey+sg*8);g.lineTo(x-7,ey);g.lineTo(x+7,ey);g.fill();
+  }
+  wireDot(ax,ay,s>0);wireDot(bx,by,s<=0);
+  farrow(ax,ay+(s>0?20:-20)*0,s*(I*3.2)+0);
+  farrow(bx,by,-s*(I*3.2));
+  g.fillStyle='#ff7a1a';g.font='13px sans-serif';g.textAlign='center';
+  g.fillText('힘 F',ax,ay-26*Math.sign(s)>0?ay-26:ay+34);
+  if(I>0&&!comm&&Math.abs(om)<.01)g.fillText('정류자가 없으면 반 바퀴 돌고 멈춰요',cx,320);
+  if(comm&&I>0)g.fillText('정류자가 반 바퀴마다 전류 방향을 바꿔서 계속 돌아요',cx,320);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.mp').forEach(p=>p.style.display=p.id===b.dataset.tab?'':'none');
+});
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function frame(t){
+  const dt=Math.min(3,(t-last)/16.7);last=t;
+  drawInd();drawOhm(dt);drawSP();drawMagnet();drawWire();drawMotor(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- 퀴즈 ---------- */
+const QZ=[
+ ['털가죽으로 PVC 막대를 문질렀더니 막대가 (−)로 대전되었다. 옳은 설명은?',['전자가 털가죽에서 막대로 이동했다','전자가 막대에서 털가죽으로 이동했다','(+)전하가 털가죽에서 막대로 이동했다','막대에서 전하가 새로 생겼다'],0,'(−)로 대전된 물체는 전자를 얻은 물체예요. 털가죽은 전자를 잃어 (+)가 됩니다.'],
+ ['(−)로 대전된 막대를 중성인 금속구 가까이 가져갈 때 금속구의 막대와 가까운 쪽에 나타나는 전하와 힘은?',['(−), 서로 밀어냄','(+), 서로 끌어당김','(+), 서로 밀어냄','(−), 서로 끌어당김'],1,'전자가 먼 쪽으로 밀려나 가까운 쪽은 (+)가 되고, 결국 서로 끌어당겨요.'],
+ ['저항 3 Ω인 전기 기구에 6 V의 전압을 걸었다. 흐르는 전류는?',['0.5 A','2 A','9 A','18 A'],1,'I = V/R = 6/3 = 2 A'],
+ ['저항이 일정할 때 전압을 2배로 하면 전류는?',['절반이 된다','변하지 않는다','2배가 된다','4배가 된다'],2,'전류는 전압에 비례해요(옴의 법칙).'],
+ ['회로에서 전류의 방향과 전자의 이동 방향의 관계는?',['서로 같다','서로 반대이다','서로 수직이다','정해져 있지 않다'],1,'전류는 (+)→(−), 전자는 (−)→(+)로 움직여요.'],
+ ['저항 2 Ω과 4 Ω을 직렬로 연결하고 12 V를 걸었을 때 전류는?',['1 A','2 A','3 A','6 A'],1,'전체 저항 6 Ω, I = 12/6 = 2 A. 직렬이라 두 저항에 같은 2 A가 흘러요.'],
+ ['저항 두 개를 병렬로 연결할 때의 설명으로 옳은 것은?',['각 저항에 걸리는 전압이 같다','각 저항에 흐르는 전류가 같다','전체 저항이 각 저항의 합이다','한 저항을 빼면 전체가 꺼진다'],0,'병렬은 전압이 같고 전류가 나뉘어요. 전체 저항은 가장 작은 저항보다도 작아요.'],
+ ['가정의 전기 기구를 병렬로 연결하는 까닭으로 알맞은 것은?',['전체 저항을 크게 하려고','각 기구에 같은 전압이 걸리고 따로 쓸 수 있어서','전류가 모두 같아서','전자가 빨리 움직이게 하려고'],1,'병렬이면 각 기구에 같은 전압(220 V)이 걸리고, 하나를 꺼도 나머지는 작동해요.'],
+ ['전류가 흐르는 직선 도선 주위에 생기는 자기장의 모양은?',['도선과 나란한 직선','도선을 중심으로 한 동심원','도선에서 퍼져 나가는 방사선','도선에 수직인 직선'],1,'오른손 엄지를 전류 방향으로 하면 네 손가락이 감아쥐는 방향이 자기장 방향이에요.'],
+ ['전동기에서 코일이 회전하는 까닭은?',['코일이 자석을 끌어당겨서','자기장 속에서 전류가 흐르는 도선이 힘을 받아서','정전기 유도가 일어나서','저항이 변해서'],1,'코일 양쪽 도선의 전류 방향이 반대라 힘의 방향도 반대여서 회전 힘(돌림힘)이 생겨요.']
+];
+let answered=0,correct=0;
+function buildQuiz(){
+  const box=$('quizBox');box.innerHTML='';answered=0;correct=0;$('score').textContent='';
+  QZ.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>Q${qi+1}. ${q[0]}</p>`;
+    const ex=document.createElement('div');ex.className='exp';ex.textContent='💬 '+q[3];
+    const btns=q[1].map((t,i)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=['①','②','③','④'][i]+' '+t;
+      b.onclick=()=>{
+        btns.forEach(x=>x.disabled=true);
+        btns[q[2]].classList.add('right');
+        if(i===q[2])correct++;else b.classList.add('wrong');
+        ex.style.display='block';answered++;
+        if(answered===QZ.length)$('score').textContent=`🎉 ${QZ.length}문제 중 ${correct}문제 정답!`+(correct===QZ.length?' 완벽해요!':correct>=7?' 잘했어요!':' 위 실험실을 다시 만져 보고 도전해요.');
+      };
+      d.appendChild(b);return b;
+    });
+    d.appendChild(ex);box.appendChild(d);
+  });
+}
+$('quizReset').onclick=buildQuiz;buildQuiz();
+</script>
+</body>
+</html>
