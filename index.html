@@ -514,7 +514,8 @@ function drawMotor(dt){
   farrow(ax,ay+(s>0?20:-20)*0,s*(I*3.2)+0);
   farrow(bx,by,-s*(I*3.2));
   g.fillStyle='#ff7a1a';g.font='13px sans-serif';g.textAlign='center';
-  g.fillText('힘 F',ax,ay-26*Math.sign(s)>0?ay-26:ay+34);
+  // 화살표 반대쪽에 라벨을 둬서 겹치지 않게 (A: s>0이면 아래로 힘 → 라벨은 위, B는 그 반대)
+  if(I>0){g.fillText('힘 F',ax,s>0?ay-26:ay+34);g.fillText('힘 F',bx,s>0?by+34:by-26)}
   if(I>0&&!comm&&Math.abs(om)<.01)g.fillText('정류자가 없으면 반 바퀴 돌고 멈춰요',cx,320);
   if(comm&&I>0)g.fillText('정류자가 반 바퀴마다 전류 방향을 바꿔서 계속 돌아요',cx,320);
 }
